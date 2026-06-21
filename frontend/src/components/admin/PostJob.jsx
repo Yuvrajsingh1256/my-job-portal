@@ -341,6 +341,30 @@ const PostJob = () => {
                 </div>
               </div>
             </div>
+            <div className="mb-8">
+  <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 mb-3">
+    <Building2 className="w-3.5 h-3.5" /> Company
+  </Label>
+
+  <Select onValueChange={selectChangeHandler("companyId")}>
+    <SelectTrigger className={inputStyles}>
+      <SelectValue placeholder="Select Company" />
+    </SelectTrigger>
+
+    <SelectContent className="bg-[#1E293B] border-slate-700 text-white rounded-xl">
+      <SelectGroup>
+        {companies?.map((company) => (
+          <SelectItem
+            key={company._id}
+            value={company.name.toLowerCase()}
+          >
+            {company.name}
+          </SelectItem>
+        ))}
+      </SelectGroup>
+    </SelectContent>
+  </Select>
+</div>
 
             <Button
               type="submit"

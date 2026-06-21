@@ -26,29 +26,26 @@ import { motion, AnimatePresence } from "framer-motion";
 const AdminJobsTable = () => {
   const { allAdminJobs, searchJobByText } = useSelector((store) => store.job);
   const { user } = useSelector((store) => store.auth);
+  console.log("User:", user);
+  console.log("All Admin Jobs:", allAdminJobs);
   const [filterJobs, setFilterJobs] = useState([]);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (user?.role === "Employer") {
-      const employerJobs = allAdminJobs.filter(
-        (job) => job.created_by === user._id,
-      );
+ useEffect(() => {
+  const filteredJobs = allAdminJobs.filter((job) => {
+    if (!searchJobByText) return true;
 
-      const filteredJobs = employerJobs.filter((job) => {
-        if (!searchJobByText) return true;
-        return (
-          job?.title?.toLowerCase().includes(searchJobByText.toLowerCase()) ||
-          job?.company?.name
-            ?.toLowerCase()
-            .includes(searchJobByText.toLowerCase())
-        );
-      });
+    return (
+      job?.title?.toLowerCase().includes(searchJobByText.toLowerCase()) ||
+      job?.company?.name
+        ?.toLowerCase()
+        .includes(searchJobByText.toLowerCase())
+    );
+  });
 
-      setFilterJobs(filteredJobs);
-    }
-  }, [allAdminJobs, searchJobByText, user]);
+  setFilterJobs(filteredJobs);
+}, [allAdminJobs, searchJobByText]);
 
   const handleDeleteJob = async (jobId) => {
     if (window.confirm("Are you sure you want to delete this job?")) {

@@ -25,6 +25,7 @@ const Profile = () => {
   useGetAppliedJobs();
   const [open, setOpen] = useState(false);
   const { user } = useSelector((store) => store.auth);
+  console.log("USER DATA:", user);
 
   const profilePhotoUrl = user?.profile?.profilePhoto
     ? `${BACKEND_BASE_URL}${user.profile.profilePhoto}`
@@ -77,7 +78,7 @@ const Profile = () => {
           <div className="px-10 pb-12">
             {/* 3. OVERLAPPING AVATAR & IDENTITY */}
             <div className="flex flex-col md:flex-row justify-between items-end -mt-20 gap-8">
-              <div className="flex flex-col md:flex-row items-end gap-6">
+              <div className="flex flex-col items-center text-center w-full">
                 <motion.div
                   whileHover={{ y: -5 }}
                   transition={{ type: "spring", stiffness: 300 }}
@@ -93,8 +94,8 @@ const Profile = () => {
                   </Avatar>
                 </motion.div>
 
-                <div className="mb-4">
-                  <h1 className="text-4xl font-[1000] text-slate-900 tracking-tight leading-none mb-3">
+                <div className="mt-6 w-full">
+                  <h1 className="text-4xl font-black text-slate-900 mb-3 w-full">
                     {user?.fullname}
                   </h1>
                   <span className="px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-black uppercase tracking-widest border border-indigo-100/50">
